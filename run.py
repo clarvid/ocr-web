@@ -1,0 +1,11 @@
+from flask import Flask
+from app.routes.main import main
+
+app = Flask(__name__, template_folder='app/templates')
+
+# Necesario para usar sesiones y flash
+app.secret_key = "superclave-ultrasecreta-123"
+app.register_blueprint(main)
+
+if __name__ == '__main__':
+    app.run(debug=True)

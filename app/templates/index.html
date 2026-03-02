@@ -1,0 +1,59 @@
+<!-- <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>OCR Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+    <h1>OCR con Flask</h1>
+    <form action="/ocr" method="post" enctype="multipart/form-data">
+        <input type="file" name="imagen" class="form-control mb-3" required>
+
+        <select name="idioma" class="form-select mb-3" required>
+            <option value="eng">Inglés</option>
+            <option value="spa">Español</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Procesar OCR</button>
+    </form>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>OCR Demo</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <script>
+        function copiarTexto() {
+            const texto = document.getElementById("resultado");
+            texto.select();
+            document.execCommand("copy");
+            alert("Texto copiado al portapapeles ✅");
+        }
+    </script>
+</head>
+<body class="container mt-5">
+    <h1>OCR con Flask</h1>
+    <form action="/ocr" method="post" enctype="multipart/form-data">
+        <input type="file" name="imagen" class="form-control mb-3" required>
+
+        <!-- Selector de idioma -->
+        <select name="idioma" class="form-select mb-3" required>
+            <option value="eng">Inglés</option>
+            <option value="spa">Español</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">Procesar OCR</button>
+    </form>
+
+    {% if texto %}
+    <div class="mt-4">
+        <h3>Texto detectado:</h3>
+        <textarea id="resultado" class="form-control" rows="10">{{ texto }}</textarea>
+        <button onclick="copiarTexto()" class="btn btn-success mt-2">Copiar texto</button>
+    </div>
+    {% endif %}
+</body>
+</html>
